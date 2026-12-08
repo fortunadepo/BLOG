@@ -1,0 +1,41 @@
+---
+description: Pełna kontrola jakości, SEO, migracji 301, RODO, analityki i produkcji przed oddaniem strony
+alwaysApply: false
+---
+
+# Checklista gotowości do publikacji (Audyt końcowy)
+Przeprowadź audyt przed oddaniem projektu Michałowi i publikacją produkcyjną. Nie oznaczaj punktu jako zaliczonego, jeśli nie zweryfikowałeś go w kodzie lub dostępnych narzędziach.
+
+## 1. Budowanie kodu i środowisko produkcyjne
+- **Build:** `pnpm build` przechodzi bez błędów; wszystkie ostrzeżenia (warnings) przejrzane i wyjaśnione.
+- **Zmienne i sekrety:** Wszystkie wymagane zmienne środowiskowe skonfigurowane na Vercelu; żadne klucze prywatne (`service_role`, sekrety Stripe) nie trafiają do kodu przeglądarkowego.
+- **Stripe (jeśli dotyczy):** Przełączony z trybu testowego na produkcyjny (klucze `pk_live_`, `sk_live_` oraz nowy produkcyjny `STRIPE_WEBHOOK_SECRET` na Vercelu).
+- **Bezpieczeństwo Supabase (jeśli dotyczy):** Wszystkie tabele mają włączone RLS i przetestowane polityki dostępu; dla płatności i logowania napisane i uruchomione testy krytycznych ścieżek (Vitest / Playwright).
+
+## 2. SEO techniczne, migracja i widoczność w Google (Krytyczne)
+- **Przekierowania 301 przy przenosinach (najważniejsze przy zmianie starej strony):** Jeśli nowa strona zastępuje istniejącą witrynę, pobierz listę wszystkich starych adresów URL (np. ze starej sitemapy lub Google Search Console) i skonfiguruj komplet przekierowań `301` (permanent) w `next.config` na nowe odpowiedniki. Żaden stary adres z ruchem lub linkami nie może zwracać błędu 404.
+- **Zdjęcie blokady indeksowania ze środowiska testowego:** Upewnij się, że po przejściu z wersji testowej na produkcyjną w kodzie nie został żaden tag `<meta name="robots" content="noindex">`, nagłówek `X-Robots-Tag: noindex` ani wpis `Disallow: /` w pliku `robots.txt`.
+- **Kanoniczność i wariant domeny:** Ustawiony jeden docelowy wariant domeny (z `www` lub bez) z aktywnym certyfikatem SSL oraz poprawne tagi `<link rel="canonical">` na każdej podstronie, wskazujący dokładnie jej docelowy adres produkcyjny (nigdy adres testowy `.vercel.app`).
+- **Strona 404 i ikony (Favicon):** Przygotowana estetyczna, dedykowana strona błędu `not-found.tsx` (zwracająca prawdziwy kod HTTP `404` i linkująca do strony głównej/oferty) oraz pełny zestaw ikon (`favicon.ico`, `icon.png`, `apple-touch-icon.png`) widocznych w wynikach wyszukiwania Google.
+- **Metadane, struktura i Sitemap:** Unikalne `title` (do ~60 znaków) i `description` (do ~155 znaków) na każdej podstronie, dokładnie jeden nagłówek `H1`, logiczna hierarchia `H2`–`H3`, poprawne linkowanie wewnętrzne, tagi Open Graph, dane strukturalne `Schema.org` (JSON-LD) dopasowane do branży oraz dynamicznie generowany `sitemap.xml` zawierający wyłącznie strony docelowe (kod 200).
+- **Instrukcja Search Console dla Michała:** W raporcie końcowym podaj Michałowi gotową listę kroków do wykonania po podpięciu domeny: weryfikacja domeny w Google Search Console, ręczne zgłoszenie `sitemap.xml` oraz wymuszenie indeksowania strony głównej i kluczowych podstron ofertowych przez narzędzie „Sprawdzenie adresu URL”.
+
+## 3. Analityka, konwersje i RODO
+- **Consent Mode v2 i CMP:** Tagi Google (GTM/GA4) ładują się z domyślnym stanem zgód ustawionym na odmowę (`denied`) i aktualizują stan po decyzji użytkownika.
+- **Meta Pixel i CAPI:** Meta Pixel jest całkowicie zablokowany do momentu uzyskania zgody marketingowej; zdarzenia z Pixela i Meta Conversions API respektują zgody i używają wspólnego `event_id` do deduplikacji.
+- **Strony prawne:** Polityka prywatności i polityka cookies są opublikowane, aktualne i podlinkowane w stopce oraz w banerze zgód.
+
+## 4. UX, RWD i wydajność
+- **Responsywność i dostępność:** Poprawny układ na telefonie, tablecie i komputerze; kontrast tekstów, atrybuty `alt` na obrazkach, semantyczny HTML i obsługa klawiaturą.
+- **Wydajność:** Obrazy zoptymalizowane przez `next/image`, brak blokujących skryptów spowalniających ładowanie.
+
+## 5. Weryfikacja na żywo (po wdrożeniu na domenę docelową)
+- **Test leada end-to-end:** Wysłanie prawdziwego zgłoszenia przez formularz i potwierdzenie, że wiadomość dotarła na docelową skrzynkę oraz zapisała się w bazie.
+- **Weryfikacja zdarzeń:** Sprawdzenie odpalania tagów i konwersji w podglądzie GTM (Tag Assistant) oraz w Menedżerze zdarzeń Meta (Test Events).
+- **Wydajność produkcyjna:** Sprawdzenie gotowej domeny w Google PageSpeed Insights.
+
+## 6. Raport z audytu dla Michała
+Zakończ audyt krótkim podsumowaniem w 3 blokach:
+1. **Zaliczone** (zweryfikowane w kodzie i konfiguracji).
+2. **Niezaliczone / do poprawy** (wraz z planem naprawy).
+3. **Do sprawdzenia ręcznego przez Michała / na żywo** (odbiór maila testowego, podgląd GTM/Meta, zgłoszenie sitemapy w GSC, PageSpeed Insights).
