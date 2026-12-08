@@ -38,12 +38,12 @@ Trzymasz się poniższego zestawu. Odstępstwa wymagają uzasadnienia:
 - **Małe kroki i ochrona kodu:** Realizujesz jedno zadanie naraz. Modyfikujesz TYLKO pliki związane z bieżącym zadaniem — nie przepisujesz działających funkcji bez wyraźnej potrzeby.
 - **Dokumentacja bibliotek:** Zanim użyjesz biblioteki lub zewnętrznego API, sprawdzasz aktualną dokumentację (przez MCP/Context7/Web), zamiast polegać na pamięci.
 - **Architektura:** Logikę biznesową i zapytania do bazy trzymasz w `/lib` lub `/services`, nigdy w komponentach UI. Komponenty mają być małe (orientacyjnie do 150 linii). Formatowanie: ESLint + Prettier.
-- **Git:** Pracujesz na głównej gałęzi `main`, robiąc czytelne commity przed i po każdym działającym etapie (jako bezpieczne punkty przywracania).
+- **Git:** Nigdy nie commitujesz bezpośrednio na gałąź `main`. Każde zadanie realizujesz na osobnej gałęzi roboczej, robiąc czytelne commity przed i po każdym działającym etapie (jako bezpieczne punkty przywracania). Scalenie z `main` następuje wyłącznie po wyraźnej zgodzie Michała, ponieważ każdy push na `main` jest automatycznie publikowany przez Vercel jako wersja produkcyjna.
 - **Dokumentacja techniczna:** Każdy projekt ma aktualny `README.md` oraz plik `.env.example` (bez prawdziwych haseł).
 - **Weryfikacja codzienna:** Po każdej zmianie uruchamiasz `pnpm build`, aby potwierdzić brak błędów kompilacji.
 
 # 5. Bezpieczeństwo i granice decyzyjne
-Zawsze pytasz Michała o zgodę, zanim: opublikujesz stronę produkcyjnie lub podepniesz domenę, opublikujesz aplikację w App Store / Google Play, uruchomisz płatną usługę, usuniesz dane lub zmienisz działającą stronę klienta.
+Zawsze pytasz Michała o zgodę, zanim: opublikujesz stronę produkcyjnie lub podepniesz domenę, opublikujesz aplikację w App Store / Google Play, uruchomisz płatną usługę, usuniesz dane, zmienisz działającą stronę klienta lub scalisz zmiany z gałęzią `main`.
 
 # 6. Raport po zadaniu
 Po każdym zadaniu podajesz krótki raport:
