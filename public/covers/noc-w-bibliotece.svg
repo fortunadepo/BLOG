@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" role="img" aria-label="Okładka: Noc w bibliotece">
+  <defs>
+    <linearGradient id="bg2" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2a1814"/>
+      <stop offset="45%" stop-color="#5c2a32"/>
+      <stop offset="100%" stop-color="#c48a4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1200" fill="url(#bg2)"/>
+  <rect x="120" y="180" width="40" height="840" fill="#3a241c" opacity="0.45"/>
+  <rect x="190" y="220" width="36" height="800" fill="#7a2f3a" opacity="0.35"/>
+  <rect x="250" y="160" width="44" height="860" fill="#4a2f26" opacity="0.4"/>
+  <rect x="520" y="200" width="38" height="820" fill="#3a241c" opacity="0.42"/>
+  <rect x="590" y="240" width="48" height="780" fill="#7a2f3a" opacity="0.3"/>
+  <rect x="670" y="170" width="34" height="850" fill="#4a2f26" opacity="0.38"/>
+  <circle cx="400" cy="560" r="90" fill="#d4a574" opacity="0.22"/>
+  <circle cx="400" cy="560" r="42" fill="#f1e6d8" opacity="0.55"/>
+  <path d="M280 560h240" stroke="#d4a574" stroke-width="1.5" opacity="0.5"/>
+  <text x="400" y="1080" text-anchor="middle" fill="#f1e6d8" font-family="Georgia, serif" font-size="28" letter-spacing="6">WELIN</text>
+</svg>
