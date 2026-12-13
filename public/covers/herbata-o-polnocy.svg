@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" role="img" aria-label="Okładka: Herbata o północy">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eddccc"/>
+      <stop offset="40%" stop-color="#d4b48c"/>
+      <stop offset="100%" stop-color="#5c2a32"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1200" fill="url(#bg3)"/>
+  <ellipse cx="400" cy="720" rx="170" ry="28" fill="#3a241c" opacity="0.18"/>
+  <path d="M300 520c0-70 45-120 100-120s100 50 100 120v120c0 20-20 36-44 36h-112c-24 0-44-16-44-36z" fill="#f7efe4" opacity="0.85"/>
+  <path d="M500 560c40 0 70 30 70 70s-30 70-70 70" fill="none" stroke="#7a2f3a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M360 380c10-40 30-70 40-90 8 22 22 50 28 90" fill="none" stroke="#c48a4a" stroke-width="3" opacity="0.7"/>
+  <path d="M410 390c6-30 18-55 24-70 6 18 14 42 18 70" fill="none" stroke="#7a2f3a" stroke-width="2.5" opacity="0.55"/>
+  <text x="400" y="1080" text-anchor="middle" fill="#3a241c" font-family="Georgia, serif" font-size="28" letter-spacing="6">WELIN</text>
+</svg>
