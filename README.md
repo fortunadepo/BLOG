@@ -6,6 +6,7 @@ Ekskluzywna platforma z opowiadaniami erotycznymi dla kobiet — klimat literatu
 - Next.js (App Router) + TypeScript (`strict`)
 - Tailwind CSS + shadcn/ui
 - Treści lokalne: MDX w `content/stories`
+- Supabase Auth + ulubione (`@supabase/supabase-js`, `@supabase/ssr`)
 - pnpm
 
 ## Start lokalny
@@ -18,6 +19,13 @@ pnpm dev
 Otwórz [http://localhost:3000](http://localhost:3000).
 
 Skopiuj `.env.example` do `.env.local` i ustaw `NEXT_PUBLIC_SITE_URL`, jeśli budujesz sitemapę pod konkretny adres.
+
+Konta i ulubione wymagają projektu Supabase. Wklej `supabase/migrations/20261222_favorites.sql` w SQL Editor, potem uzupełnij w `.env.local`:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (klucz publiczny anon / publishable)
+
+Nie dodawaj klucza `service_role`. Bez tych zmiennych strona czytelnicza działa, a logowanie pokazuje komunikat o braku konfiguracji.
 
 ## Skrypty
 
