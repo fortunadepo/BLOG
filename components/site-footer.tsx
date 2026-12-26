@@ -23,6 +23,12 @@ export function SiteFooter() {
           <Link href="/ankieta" className="hover:text-foreground">
             Ankieta
           </Link>
+          <Link href="/ulubione" className="hover:text-foreground">
+            Ulubione
+          </Link>
+          <Link href="/logowanie" className="hover:text-foreground">
+            Konto
+          </Link>
         </nav>
       </div>
     </footer>

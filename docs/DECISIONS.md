@@ -30,6 +30,11 @@
 **Dlaczego:** systemowy dark bywa zimny i psuje paletę warm luxury.  
 **Skutek:** przełącznik ma dwa stany, nie trzy.
 
+## 2026-12-22 — Etap 2: konta i ulubione na Supabase
+**Decyzja:** Auth e-mail/hasło przez Supabase Auth; ulubione w tabeli `favorites` (slug MDX) z RLS tylko dla `auth.uid()`. Sesja w ciasteczkach przez `@supabase/ssr`.  
+**Dlaczego:** stack wymaga Supabase Auth i RLS; `@supabase/ssr` jest oficjalnym adapterem ciasteczek dla `@supabase/supabase-js` w App Router, nie ORM-em.  
+**Skutek:** opowiadania zostają w MDX i w HTML z serwera. Strony kont mają `noindex` i nie wchodzą do sitemapy. Klucza `service_role` nie używamy.
+
 ## 2026-12-13 — Git: tylko gałęzie robocze
 **Decyzja:** praca na `cursor/...-2eb6`, merge do `main` wyłącznie po zgodzie Michała.  
 **Dlaczego:** push na `main` = publikacja produkcyjna na Vercelu.

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { FavoriteButton } from "@/components/favorite-button";
 import { ReadingProgress } from "@/components/reading-progress";
 import { siteConfig } from "@/lib/site";
 import {
@@ -97,7 +98,10 @@ export default async function StoryPage({ params }: PageProps<"/opowiadania/[slu
                     </li>
                   ))}
                 </ul>
-                <p className="mt-8">
+                <div className="mt-8">
+                  <FavoriteButton slug={story.slug} />
+                </div>
+                <p className="mt-6">
                   <Link
                     href="/opowiadania"
                     className="text-sm text-primary underline-offset-4 hover:underline"

@@ -4,6 +4,7 @@ import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { AuthNav } from "@/components/auth-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -57,6 +58,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <AuthNav />
           <ThemeToggle />
           <Sheet>
             <SheetTrigger
@@ -88,6 +90,15 @@ export function SiteHeader() {
                     {item.label}
                   </Link>
                 ))}
+                <Link href="/ulubione" className="rounded-md px-3 py-3 text-base text-foreground hover:bg-secondary">
+                  Ulubione
+                </Link>
+                <Link href="/logowanie" className="rounded-md px-3 py-3 text-base text-foreground hover:bg-secondary">
+                  Logowanie
+                </Link>
+                <Link href="/rejestracja" className="rounded-md px-3 py-3 text-base text-foreground hover:bg-secondary">
+                  Rejestracja
+                </Link>
               </nav>
             </SheetContent>
           </Sheet>
